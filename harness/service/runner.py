@@ -6,6 +6,7 @@ import asyncio
 import threading
 from typing import Any, AsyncIterator, Callable
 
+from ..agent.factory import make_agent
 from ..agent.loop import Agent
 from ..agent.types import AgentResult
 from ..observability.redact import enabled as redact_enabled
@@ -37,7 +38,7 @@ def build_agent(
         )
         return broker.wait(aid, should_cancel)
 
-    return Agent(
+    return make_agent(  # 어느 루프인지는 HARNESS_LOOP 가 정한다. 서비스는 Agent 인터페이스만 본다
         provider,
         state.registry_for(user),
         state.system_prompt_for(user),

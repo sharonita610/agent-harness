@@ -21,6 +21,14 @@ dependencies = [
   "anyio>=4",
 ]
 
+[project.optional-dependencies]
+# 두 번째 에이전트 루프(HARNESS_LOOP=langgraph). 기본 설치·기본 루프는 이 패키지들을 import 하지 않는다.
+langgraph = [
+  "langgraph>=1.0",
+  "langchain-core>=1.0",
+  "langchain-openai>=1.0",
+]
+
 [project.scripts]
 harness = "harness.cli:app"
 

@@ -44,12 +44,19 @@ def _printer(verbose: bool):
 
 
 PACK_HELP = "도메인 팩: enterprise | spice (기본은 HARNESS_PACK, 없으면 enterprise)"
+LOOP_HELP = "에이전트 루프: native(직접 구현, 기본) | langgraph(LangGraph StateGraph, `uv sync --extra langgraph`). 기본은 HARNESS_LOOP"
 
 
 def _build_agent(
-    provider: str, approve: str, max_steps: int, verbose: bool, scope: Optional[str] = None, pack: Optional[str] = None
+    provider: str,
+    approve: str,
+    max_steps: int,
+    verbose: bool,
+    scope: Optional[str] = None,
+    pack: Optional[str] = None,
+    loop: Optional[str] = None,
 ):
-    from .agent.loop import Agent
+    from .agent.factory import loop_name, make_agent
     from .agent.providers import make_provider
     from .packs import load_pack
     from .tools.permissions import auto_approve, auto_deny, cli_approval
@@ -83,10 +90,13 @@ def _build_agent(
         console.print(f"[dim]데이터 범위: {sc.describe()}[/dim]")
     if pk.name != "enterprise":
         console.print(f"[dim]팩: {pk.title} ({pk.name})[/dim]")
-    return Agent(
+    if loop_name(loop) != "native":
+        console.print(f"[dim]루프: {loop_name(loop)}[/dim]")
+    return make_agent(
         prov,
         ToolRegistry(pk.build_tools(scope=sc)),
         pk.system_prompt + pk.scope_note(sc),
+        loop=loop,
         approval_handler=handler,
         max_steps=max_steps,
         on_event=_printer(verbose),
@@ -137,15 +147,17 @@ def ask(
     ),
     scope: Optional[str] = typer.Option(None, help="데이터 범위 시뮬레이션. 예: 'region=부산'"),
     pack: Optional[str] = typer.Option(None, help=PACK_HELP),
+    loop: Optional[str] = typer.Option(None, help=LOOP_HELP),
 ):
     """질문 하나를 에이전트에게 던진다."""
-    agent = _build_agent(provider, approve, max_steps, verbose, scope, pack)
+    agent = _build_agent(provider, approve, max_steps, verbose, scope, pack, loop)
     collector = None
     if trace:
+        from .agent.factory import loop_name
         from .observability.tracer import TraceCollector
         from .service.store import new_id
 
-        collector = TraceCollector(new_id("run"), question, {"provider": provider})
+        collector = TraceCollector(new_id("run"), question, {"provider": provider, "loop": loop_name(loop)})
         printer = agent.on_event
         agent.on_event = lambda ev: (collector.on_event(ev), printer(ev))
     res = agent.run(question)
@@ -180,11 +192,12 @@ def chat(
     max_steps: int = 12,
     verbose: bool = False,
     pack: Optional[str] = typer.Option(None, help=PACK_HELP),
+    loop: Optional[str] = typer.Option(None, help=LOOP_HELP),
 ):
     """대화형. 종료는 /q"""
     from .packs import load_pack
 
-    agent = _build_agent(provider, approve, max_steps, verbose, None, pack)
+    agent = _build_agent(provider, approve, max_steps, verbose, None, pack, loop)
     history: list[dict] = []
     console.print(f"[dim]{load_pack(pack).title}. /q 로 종료[/dim]")
     while True:
@@ -211,6 +224,7 @@ def eval_cmd(
     tag: Optional[str] = None,
     prompt: str = typer.Option("v1", help="시스템 프롬프트 버전: v1 | v2"),
     pack: Optional[str] = typer.Option(None, help=PACK_HELP),
+    loop: Optional[str] = typer.Option(None, help=LOOP_HELP),
 ):
     """평가 태스크를 돌리고 성적표를 저장한다."""
     from .evals.runner import run_eval
@@ -224,6 +238,7 @@ def eval_cmd(
         console=console,
         prompt_version=prompt,
         pack=pack,
+        loop=loop,
     )
 
 

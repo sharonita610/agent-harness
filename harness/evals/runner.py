@@ -18,6 +18,7 @@ from typing import Any
 
 import yaml
 
+from ..agent.factory import loop_name, make_agent
 from ..agent.loop import Agent
 from ..agent.providers import make_provider
 from ..agent.types import Usage
@@ -401,8 +402,10 @@ def run_eval(
     db_path: Path = DEFAULT_DB,
     prompt_version: str = "v1",
     pack: str | None = None,
+    loop: str | None = None,
 ) -> dict[str, Any]:
     pk = load_pack(pack)
+    loop = loop_name(loop)  # native | langgraph. 러너는 그 뒤로 어느 루프인지 모른다(make_agent)
     tasks = yaml.safe_load((tasks_path or pk.tasks_path).read_text(encoding="utf-8"))
     if limit:
         tasks = tasks[:limit]
@@ -415,7 +418,10 @@ def run_eval(
     registry = ToolRegistry(pk.build_tools(db_path=pack_db, **tool_kw) if pack_db else pk.build_tools())
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     safe_provider = _provider_slug(provider)
-    suffix = f"{safe_provider}{('_' + pk.name) if pk.name != 'enterprise' else ''}{('_' + tag) if tag else ''}"
+    suffix = (
+        f"{safe_provider}{('_' + pk.name) if pk.name != 'enterprise' else ''}"
+        f"{('_' + loop) if loop != 'native' else ''}{('_' + tag) if tag else ''}"
+    )
     trace_dir = RESULTS_DIR / "traces" / f"{stamp}_{suffix}"
     collector_box: dict[str, TraceCollector] = {}
     system_prompt = (pk.system_prompts_for(ref) if ref and pk.system_prompts_for else pk.system_prompts)[prompt_version]
@@ -429,8 +435,8 @@ def run_eval(
             scope = pk.parse_scope(scope_spec) if scope_spec else None
             reg = registry if scope is None else ToolRegistry(pk.build_tools(db_path=pack_db, scope=scope, **tool_kw))
             note = pk.scope_note(scope) if scope is not None else ""
-            agents[key] = Agent(
-                prov, reg, system_prompt + note, approval_handler=auto_deny, max_steps=12, on_event=on_event
+            agents[key] = make_agent(
+                prov, reg, system_prompt + note, loop=loop, approval_handler=auto_deny, max_steps=12, on_event=on_event
             )
         return agents[key]
 
@@ -444,7 +450,9 @@ def run_eval(
             if task.get("seed_before") and pk.seed is not None:
                 pk.seed()  # 상태 의존 문제(실행 기록 등)는 매번 같은 시드 상태에서 시작한다
             collector_box["c"] = TraceCollector(
-                f"{task['id']}_run{i + 1}", question, {"provider": provider, "task": task["id"], "type": task["type"]}
+                f"{task['id']}_run{i + 1}",
+                question,
+                {"provider": provider, "loop": loop, "task": task["id"], "type": task["type"]},
             )
             res, turn_rows = run_turns(agent, turns)
             collector_box["c"].finish(res)
@@ -496,6 +504,7 @@ def run_eval(
         tag=tag,
         prompt_version=prompt_version,
         pack=pk.name,
+        loop=loop,
         tasks_file=(tasks_path or pk.tasks_path).stem,
         reference_date=ref.isoformat() if ref else None,
     )
@@ -587,7 +596,8 @@ def _summarize(rows, **meta) -> dict[str, Any]:
 def render_markdown(summary: dict[str, Any], rows: list[dict[str, Any]]) -> str:
     lines = [
         f"# 평가 결과 · {summary['provider']} ({summary['model']}) · n={summary['n']}"
-        + (f" · 팩 {summary['pack']}" if summary.get("pack") not in (None, "enterprise") else ""),
+        + (f" · 팩 {summary['pack']}" if summary.get("pack") not in (None, "enterprise") else "")
+        + (f" · 루프 {summary['loop']}" if summary.get("loop") not in (None, "native") else ""),
         "",
         f"- 통과율 {summary['pass_rate']:.0%} ({summary['runs']}회 실행, 태스크 {summary['tasks']}개) · 유형별 "
         + ", ".join(f"{k} {v:.0%}" for k, v in summary["by_type"].items()),

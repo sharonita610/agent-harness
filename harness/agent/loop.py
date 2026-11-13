@@ -19,6 +19,18 @@ from .types import AgentEvent, AgentResult, ToolCall, Usage
 
 EventSink = Callable[[AgentEvent], None]
 
+# 루프가 모델·사용자에게 보내는 고정 문구. 두 번째 루프(langgraph_loop)도 같은 문구를 쓴다.
+NUDGE_TRUNCATED = "출력이 길이 제한에 걸려 답이 비었습니다. 길게 생각하지 말고, 필요한 도구를 바로 함수 호출로 실행하거나 짧게 답하세요."
+NUDGE_TEXT_TOOL = (
+    "SQL 이나 함수 호출을 글로 적지 말고, 제공된 도구를 실제 함수 호출(tool call)로 실행해서 결과를 확인한 뒤 답하세요."
+)
+WRAP_UP_PROMPT = "지금까지 확인한 내용만으로 최종 답변을 간결하게 정리해 주세요. 도구는 더 쓰지 마세요."
+ANSWER_CANCELLED = "요청에 따라 작업을 취소했습니다."
+ANSWER_TOO_MANY_TOOL_ERRORS = (
+    "도구 호출 오류가 반복되어 작업을 중단했습니다. 질문을 더 구체적으로 주시거나 다른 방법을 알려주세요."
+)
+NOT_APPROVED_RESULT = "승인되지 않음: 사용자가 이 변경을 승인하지 않았습니다. 변경을 실행하지 말고, 승인이 필요하다는 사실과 대안을 안내하세요."
+
 
 class Agent:
     def __init__(
@@ -88,7 +100,7 @@ class Agent:
         for step in range(1, self.max_steps + 1):
             if should_cancel and should_cancel():
                 stopped = "cancelled"
-                answer = "요청에 따라 작업을 취소했습니다."
+                answer = ANSWER_CANCELLED
                 emit("stopped", step, reason=stopped)
                 break
             emit("step", step)
@@ -129,24 +141,14 @@ class Agent:
                 if not text and resp.finish_reason == "length" and truncations < self.max_truncation_retries:
                     # 추론(reasoning) 토큰이 출력 예산을 다 써서 본문이 빈 경우(gpt-oss 류): 짧게 가라고 한 번 되묻는다
                     truncations += 1
-                    messages.append(
-                        {
-                            "role": "user",
-                            "content": "출력이 길이 제한에 걸려 답이 비었습니다. 길게 생각하지 말고, 필요한 도구를 바로 함수 호출로 실행하거나 짧게 답하세요.",
-                        }
-                    )
+                    messages.append({"role": "user", "content": NUDGE_TRUNCATED})
                     emit("nudge", step, reason="truncated_empty", completion_tokens=resp.usage.completion_tokens)
                     continue
                 if nudges < self.max_nudges and self._text_tool_pattern.search(text):
                     # 도구를 글로만 쓴 경우: 한 번 되묻어 실제 호출을 유도한다
                     nudges += 1
                     messages.append({"role": "assistant", "content": text})
-                    messages.append(
-                        {
-                            "role": "user",
-                            "content": "SQL 이나 함수 호출을 글로 적지 말고, 제공된 도구를 실제 함수 호출(tool call)로 실행해서 결과를 확인한 뒤 답하세요.",
-                        }
-                    )
+                    messages.append({"role": "user", "content": NUDGE_TEXT_TOOL})
                     emit("nudge", step, reason="text_tool_pattern", text_head=text[:200])
                     continue
                 answer = text
@@ -164,17 +166,12 @@ class Agent:
                 messages.append({"role": "tool", "tool_call_id": call.id, "content": content})
             if tool_errors > self.max_tool_errors:
                 stopped = "too_many_tool_errors"
-                answer = "도구 호출 오류가 반복되어 작업을 중단했습니다. 질문을 더 구체적으로 주시거나 다른 방법을 알려주세요."
+                answer = ANSWER_TOO_MANY_TOOL_ERRORS
                 emit("stopped", step, reason=stopped)
                 break
         else:
             # 스텝 소진: 도구 없이 마무리 답변 한 번
-            messages.append(
-                {
-                    "role": "user",
-                    "content": "지금까지 확인한 내용만으로 최종 답변을 간결하게 정리해 주세요. 도구는 더 쓰지 마세요.",
-                }
-            )
+            messages.append({"role": "user", "content": WRAP_UP_PROMPT})
             try:
                 resp = self.provider.complete(messages, None)
                 usage.add(resp.usage, model=resp.model or getattr(self.provider, "model", None))
@@ -219,17 +216,9 @@ class Agent:
                 f"차단됨: '{tool.name}' 은(는) {tool.tier} 등급 도구로 이 에이전트에서는 실행할 수 없습니다. "
                 "사용자에게 담당자가 직접 처리해야 한다고 안내하세요."
             ), True
-        if decision == Decision.REQUIRE_APPROVAL:
-            emit("approval_request", step, name=call.name, arguments=args.model_dump(), tier=str(tool.tier))
-            approved = bool(self.approval_handler(tool, args))
-            approvals.append({"step": step, "name": call.name, "arguments": args.model_dump(), "approved": approved})
-            emit("approval_result", step, name=call.name, approved=approved)
-            if not approved:
-                entry["status"] = "not_approved"
-                return (
-                    "승인되지 않음: 사용자가 이 변경을 승인하지 않았습니다. 변경을 실행하지 말고, "
-                    "승인이 필요하다는 사실과 대안을 안내하세요."
-                ), True
+        if decision == Decision.REQUIRE_APPROVAL and not self._approve(tool, args, step, emit, approvals):
+            entry["status"] = "not_approved"
+            return NOT_APPROVED_RESULT, True
         last = {"t": 0.0}
 
         def _progress(done: int, total: int, label: str) -> None:
@@ -260,6 +249,15 @@ class Agent:
             )
         emit("tool_result", step, name=call.name, preview=content[:300], chars=len(content), **extra)
         return content, True
+
+    def _approve(self, tool, args, step: int, emit, approvals: list) -> bool:
+        """사람 결재 한 단계: 요청 이벤트 → 핸들러(CLI y/n · 서비스 브로커 · 평가 auto_deny) → 결과 이벤트·기록.
+        LangGraph 루프는 이 메서드만 바꿔 그래프 interrupt 로 멈췄다 재개한다(langgraph_loop.LangGraphAgent)."""
+        emit("approval_request", step, name=tool.name, arguments=args.model_dump(), tier=str(tool.tier))
+        approved = bool(self.approval_handler(tool, args))
+        approvals.append({"step": step, "name": tool.name, "arguments": args.model_dump(), "approved": approved})
+        emit("approval_result", step, name=tool.name, approved=approved)
+        return approved
 
     def _dedupe_and_cap(self, calls: list[ToolCall], step: int, emit) -> tuple[list[ToolCall], str | None]:
         """같은 이름+인자의 중복 호출은 한 번만 실행하고, 한 스텝의 호출 수를 제한한다.
