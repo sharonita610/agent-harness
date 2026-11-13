@@ -1,13 +1,12 @@
 import json
 
-from harness.agent.loop import Agent
 from harness.agent.types import LLMResponse
 from harness.observability.tracer import TraceCollector, spans_from_events, write_jsonl
 from harness.tools.permissions import auto_deny
 from tests.test_loop import FakeProvider, make_registry, tool_call
 
 
-def test_collector_builds_spans_from_live_run(tmp_path):
+def test_collector_builds_spans_from_live_run(tmp_path, build_agent):
     p = FakeProvider(
         [
             LLMResponse(tool_calls=[tool_call("add", a=1, b=2)]),
@@ -16,7 +15,7 @@ def test_collector_builds_spans_from_live_run(tmp_path):
         ]
     )
     c = TraceCollector("run_test", "질문")
-    agent = Agent(p, make_registry(), "sys", approval_handler=auto_deny, on_event=c.on_event)
+    agent = build_agent(p, make_registry(), "sys", approval_handler=auto_deny, on_event=c.on_event)
     res = agent.run("질문")
     c.finish(res)
     kinds = [s.kind for s in c.spans]

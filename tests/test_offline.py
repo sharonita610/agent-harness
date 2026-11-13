@@ -104,8 +104,9 @@ def socket_guard(monkeypatch):
     return attempts
 
 
-def test_eval_round_trip_makes_no_outbound_connection(offline, socket_guard, seeded_db, tmp_path, monkeypatch):
-    """회사 팩 평가(도구·DB·문서 검색·채점·결과 저장)가 소켓 가드 아래에서 통과한다. 모델은 대본(로컬 서버 대역)."""
+def test_eval_round_trip_makes_no_outbound_connection(offline, socket_guard, seeded_db, tmp_path, monkeypatch, loop):
+    """회사 팩 평가(도구·DB·문서 검색·채점·결과 저장)가 소켓 가드 아래에서 통과한다. 모델은 대본(로컬 서버 대역).
+    두 루프 모두: LangGraph 루프(langgraph·langchain import 포함)도 밖으로 나가는 연결이 없어야 한다."""
     db, _ = seeded_db
     tasks = [
         {
@@ -147,5 +148,5 @@ def test_eval_round_trip_makes_no_outbound_connection(offline, socket_guard, see
     monkeypatch.setattr(runner, "make_provider", lambda spec, **kw: fake)
     monkeypatch.setattr(runner, "RESULTS_DIR", tmp_path / "results")
     monkeypatch.setenv("HARNESS_HYBRID", "0")
-    out = runner.run_eval(provider="local", n=1, tasks_path=tp, db_path=db, tag="offline")
+    out = runner.run_eval(provider="local", n=1, tasks_path=tp, db_path=db, tag="offline", loop=loop)
     assert out["summary"]["pass_rate"] == 1.0 and socket_guard == []

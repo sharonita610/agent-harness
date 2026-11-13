@@ -23,6 +23,37 @@ os.environ.setdefault("HARNESS_FACTORY_RUNS", os.path.join(_factory_tmp, "runs")
 
 from harness.packs.enterprise.seed import build
 
+try:
+    import langgraph  # noqa: F401
+
+    _HAS_LANGGRAPH = True
+except ImportError:  # 선택 의존성(uv sync --extra langgraph)이 없으면 LangGraph 루프 테스트는 건너뛴다
+    _HAS_LANGGRAPH = False
+
+LOOPS = [
+    pytest.param("native", id="native"),
+    pytest.param(
+        "langgraph", id="langgraph", marks=pytest.mark.skipif(not _HAS_LANGGRAPH, reason="langgraph extra 미설치")
+    ),
+]
+
+
+@pytest.fixture(params=LOOPS)
+def loop(request):
+    """에이전트 루프 이름. 루프에 무관해야 하는 테스트가 두 루프에서 같은 결과를 내는지 본다(ADR-036)."""
+    return request.param
+
+
+@pytest.fixture
+def build_agent(loop):
+    """loop.Agent 와 같은 인자로 선택된 루프의 에이전트를 만든다(agent.factory.make_agent 를 거친다)."""
+    from harness.agent.factory import make_agent
+
+    def _build(provider, registry, system_prompt, **kw):
+        return make_agent(provider, registry, system_prompt, loop=loop, **kw)
+
+    return _build
+
 
 @pytest.fixture(scope="session")
 def seeded_db(tmp_path_factory):

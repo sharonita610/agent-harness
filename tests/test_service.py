@@ -96,7 +96,8 @@ def test_chat_streams_events_and_persists_run(make_client):
         assert [m["role"] for m in sess["messages"]] == ["user", "assistant"]
 
 
-def test_approval_flow_over_http(make_client, seeded_db):
+def test_approval_flow_over_http(make_client, seeded_db, loop, monkeypatch):
+    monkeypatch.setenv("HARNESS_LOOP", loop)  # 서비스 코드는 루프를 모른다. 선택은 환경변수 하나
     script = [
         LLMResponse(tool_calls=[tool_call("create_note", order_id=1, note="서비스 테스트 메모")]),
         LLMResponse(text="메모를 남겼습니다."),
