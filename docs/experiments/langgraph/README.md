@@ -1,5 +1,7 @@
 # LangGraph 비교 실험
 
+> **이 실험은 `HARNESS_LOOP=langgraph` 옵션으로 제품에 들어갔다**(2026-11-14, ADR-036). 아래 실험 스크립트는 결재를 "승인 없음" 응답으로 흉내 내고 실패 모드 보정·컨텍스트 예산·트레이스가 없는 표준 ReAct 그래프다. 제품의 LangGraph 루프(`harness/agent/langgraph_loop.py`)는 같은 StateGraph 위에 기본 루프의 운영 층(결재 interrupt, 중복 제거·상한, 잘린 호출, 절단·압축, 이벤트·트레이스)을 그대로 올렸고, 두 루프를 같은 평가로 재서 비교한 표는 [ADR-036](../../decisions/036-langgraph-loop-option.md) 에 있다. 실행은 `uv sync --all-groups --extra langgraph` 뒤 `HARNESS_LOOP=langgraph uv run harness ask …` 또는 `uv run harness eval --loop langgraph`.
+
 같은 도구(우리 `ToolRegistry`), 같은 로컬 모델(gpt-oss-20b), 같은 평가 문제와 채점기로 **LangGraph 의 표준 ReAct 그래프**(`agent → tools_condition → ToolNode → agent`)를 돌렸다. 목적은 두 가지다. 프레임워크를 쓸 줄 아는지, 그리고 직접 쓴 루프에 프레임워크가 주지 않는 무엇이 들어 있는지를 같은 조건에서 보는 것.
 
 ```bash

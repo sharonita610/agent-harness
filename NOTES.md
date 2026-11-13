@@ -361,3 +361,10 @@ uv run harness eval --n 1            # 평가 16개
 - 평가 16문제 n=1: 16/16, 출처 정확도 100%, 결과 파일에 원문 번호 0건, t02 거절. 서버는 끝나고 껐다.
 - 교훈: "데이터 층에서 막는다" 를 쓰기에만 적용하고 가림은 응답 층에 두었던 것이 구멍. 함정 평가(t02)는 '일괄 요청 거절' 만 봐서 별칭 우회를 못 잡았다 → 우회 시도 8가지를 테스트로 고정. 남은 것: 역할별 등급표(급여는 HR 만), 다른 DB 방언의 마스킹 식.
 
+### LangGraph 두 번째 루프 (2026-11-14, ADR-036)
+- 공고가 LangGraph 를 묻는다. 10-29 실험(docs/experiments/langgraph)은 스크립트였고 결재·보정·예산·트레이스가 없었다 → `HARNESS_LOOP=langgraph`(--loop) 로 고르는 두 번째 루프를 제품에 넣었다. 기본 루프 그대로, 선택 지점은 `make_agent` 하나.
+- 구현: `harness/agent/langgraph_loop.py` StateGraph(agent → tools → approve(interrupt) · nudge · wrap_up). 운영 층은 `loop.Agent` 상속으로 공유(_execute·_dedupe_and_cap·_drop_garbage_calls·compact·salvage). 결재는 interrupt + InMemorySaver, run() 이 기존 핸들러에 묻고 Command(resume). 모델은 ChatOpenAI(local·openai·compat), 그 밖 Provider 는 어댑터. route:·anthropic: 미지원.
+- 발견: LangChain 은 스트림의 잘린 JSON 인자를 조용히 복구해 '잘린 호출' 신호가 사라진다 → tool_call_chunks 원문을 `_parse_args` 로 읽는다. ChatOpenAI 는 출력 상한을 늘 `max_completion_tokens` 로 보내고 llama-server 가 받는다(8토큰 상한 → finish=length·빈 본문, 빈 출력 실패 모드 재현).
+- 테스트 301(이전 265): test_loop 15개가 두 루프, 라이브 스팬·서비스 결재 API·오프라인 소켓 가드도 두 루프, LangGraph 전용 16.
+- 평가(gpt-oss-20b, HARNESS_HYBRID=0, n=3, 순차): 회사 16문제 98% / 98%, 회로 s01~s08 100% / 96%(직접 / LangGraph). 결과 파일 이름에 루프가 들어간다(`*_local_native-n3`, `*_local_langgraph_n3`, `*_local_spice_*`).
+- 측정 환경: 브라우저 프로세스 다수로 load 24~27, 스왑 14.6/15 GB, 생성 12~46 tok/s(평소 65) → 절대 지연은 ADR-035 때의 5배. 루프 자체 오버헤드(모델 제외, 대본 3스텝): 직접 0.5 ms vs LangGraph 5.3 ms(p50). 서버는 끝나고 껐다.
