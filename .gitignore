@@ -98,3 +98,6 @@ data/factory_doc_embeddings.json
 
 # 에어갭 설치 묶음(scripts/offline_bundle.sh 결과, 수 GB)
 dist-offline/
+
+# Serena MCP 캐시
+.serena/
