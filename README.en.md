@@ -373,13 +373,13 @@ All optional; without them the defaults in parentheses apply.
 | Variable | Meaning (default) |
 |---|---|
 | `HARNESS_PACK` | Pack to run: `enterprise` / `spice` / `factory` / `supervisor` (`enterprise`) |
-| `HARNESS_REFERENCE_DATE` | The data reference date the assistant treats as "today", `YYYY-MM-DD` or `today`. If empty, the DB's `_meta` table (`reference_date`, written by the snapshot script); if that is absent too, the seed date (`2026-10-27`). "Today" and "last month" in prompts, delay days and maintenance elapsed days in tools, and the date variables in eval tasks all follow this value (ADR-034) |
+| `HARNESS_REFERENCE_DATE` | The reference date the assistant treats as "today", `YYYY-MM-DD` or `today`. Dates in prompts, tools and eval tasks all follow it. If empty, the DB's `_meta` table, else the seed date (`2026-10-27`) (ADR-034) |
 | `HARNESS_PROVIDER` | Default model: `local` / `local:alias` / `openai:model` / `anthropic:model` / `compat:url\|model` / `route:cheap->strong` (escalates when stuck, ADR-024) (`local`) |
 | `HARNESS_ALLOWED_PROVIDERS` | Providers a request may choose (comma-separated). If empty, only the default provider is allowed |
 | `HARNESS_LOOP` | Agent loop: `native` (hand-written) / `langgraph` (LangGraph StateGraph, needs `uv sync --extra langgraph`). Shared by the service, CLI and evaluation; the CLI also takes `--loop` (ADR-036) (`native`) |
-| `HARNESS_OFFLINE`, `HARNESS_OFFLINE_ALLOW` | Air-gapped mode: refuse external providers, restrict model, embedding and trace addresses to loopback, private networks and internal hosts. Exception hosts are a comma list (suffixes in the form `.corp.local`) (ADR-027) |
+| `HARNESS_OFFLINE`, `HARNESS_OFFLINE_ALLOW` | Air-gapped mode (see "Without internet" below) and the comma list of exception hosts (ADR-027) |
 | `LLM_BASE_URL`, `LLM_MODEL_PATH` | Local llama.cpp address (`http://127.0.0.1:8080/v1`) and model file (`scripts/serve_llm.sh`) |
-| `HARNESS_LLM_EXTRA_BODY` | Extra sampling parameters sent only to local and `compat:` servers (JSON object). Example: `{"repetition_penalty": 1.1, "repetition_context_size": 64}` for the MLX Q4 conversion's analysis-channel repetition loop (ADR-029) |
+| `HARNESS_LLM_EXTRA_BODY` | Extra sampling parameters sent only to local and `compat:` servers (JSON object, e.g. `{"repetition_penalty": 1.1}`) (ADR-029) |
 | `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | Hosted model and embedding keys |
 | `HARNESS_EMBED_BASE_URL`, `HARNESS_EMBED_MODEL`, `HARNESS_HYBRID` | Embedding server and model; turn hybrid search off (`0`) |
 | `HARNESS_USERS_FILE`, `HARNESS_AUTH` | Users file (`data/users.json`); require auth even without the file (`1`) |
@@ -391,10 +391,9 @@ All optional; without them the defaults in parentheses apply.
 | `HARNESS_CORS_ORIGINS` | CORS for the screen calling other assistant services (`*`) |
 | `HARNESS_PUBLIC_URL` | External address written into the agent card |
 | `HARNESS_OTLP_ENDPOINT` | Trace export (Jaeger etc.) |
-| `HARNESS_REDACT` | Record redaction. Removes phone, email, national ID and card number patterns and the values of keys like phone, 연락처 (contact) and token from the tool results and answers kept in traces, service events and eval results (`1`; `0` turns it off). Scoring finishes before redaction (ADR-028) |
+| `HARNESS_REDACT` | Record redaction (`1`; `0` turns it off). What is redacted is described under "Observability: tracing" (ADR-028) |
 | `HARNESS_TRACE_RETENTION_DAYS` | Trace retention in days. If empty, nothing is deleted |
-| `HARNESS_SPICE_RUNS`, `HARNESS_SPICE_LIBRARY`, `HARNESS_SPICE_KB`, `HARNESS_SPICE_GRAPH`, `HARNESS_NGSPICE` | The circuit pack's run folder, saved circuits, knowledge base, experiment graph and ngspice path |
-| `HARNESS_FACTORY_DB`, `HARNESS_FACTORY_RUNS` | The factory pack's DB and plot folder |
+| `HARNESS_SPICE_*` (`RUNS`, `LIBRARY`, `KB`, `GRAPH`), `HARNESS_NGSPICE`, `HARNESS_FACTORY_DB`, `HARNESS_FACTORY_RUNS` | The circuit pack's run folder, saved circuits, knowledge base, experiment graph and ngspice path; the factory pack's DB and plot folder |
 | `TZ` | Time zone for stored timestamps (`Asia/Seoul` in Docker) |
 
 ## Without internet (air-gapped)

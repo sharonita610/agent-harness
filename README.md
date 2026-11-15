@@ -387,13 +387,13 @@ open http://127.0.0.1:8787/docs   # OpenAPI
 | 변수 | 뜻 (기본값) |
 |---|---|
 | `HARNESS_PACK` | 띄울 팩 `enterprise` / `spice` / `factory` / `supervisor` (`enterprise`) |
-| `HARNESS_REFERENCE_DATE` | 비서가 "오늘" 로 삼는 데이터 기준일, `YYYY-MM-DD` 또는 `today`. 비우면 DB 의 `_meta` 표(`reference_date`, 스냅샷 스크립트가 적음), 그것도 없으면 시드 날짜(`2026-10-27`). 프롬프트의 "오늘"·"지난달", 도구의 지연 일수·정비 경과, 평가 문제의 날짜 변수가 전부 이 값을 따른다(ADR-034) |
+| `HARNESS_REFERENCE_DATE` | 비서가 "오늘" 로 삼는 기준일, `YYYY-MM-DD` 또는 `today`. 프롬프트·도구·평가 문제의 날짜가 전부 따른다. 비우면 DB 의 `_meta` 표, 그것도 없으면 시드 날짜(`2026-10-27`) (ADR-034) |
 | `HARNESS_PROVIDER` | 기본 모델 `local` / `local:별칭` / `openai:모델` / `anthropic:모델` / `compat:주소\|모델` / `route:싼모델->강한모델`(막히면 올림, ADR-024) (`local`) |
 | `HARNESS_ALLOWED_PROVIDERS` | 요청이 고를 수 있는 provider 목록(쉼표). 비우면 기본 provider 하나만 허용 |
 | `HARNESS_LOOP` | 에이전트 루프 `native`(직접 구현) / `langgraph`(LangGraph StateGraph, `uv sync --extra langgraph` 필요). 서비스·CLI·평가 공통, CLI 는 `--loop` 로도 (ADR-036) (`native`) |
-| `HARNESS_OFFLINE`, `HARNESS_OFFLINE_ALLOW` | 에어갭 모드: 외부 공급자 거부, 모델·임베딩·트레이스 주소를 루프백·사설망·사내 호스트로 제한. 예외 호스트는 쉼표 목록(접미사는 `.corp.local` 꼴) (ADR-027) |
+| `HARNESS_OFFLINE`, `HARNESS_OFFLINE_ALLOW` | 에어갭 모드(아래 "인터넷 없이 쓰기" 절)와 예외 호스트 쉼표 목록 (ADR-027) |
 | `LLM_BASE_URL`, `LLM_MODEL_PATH` | 로컬 llama.cpp 주소(`http://127.0.0.1:8080/v1`)와 모델 파일(`scripts/serve_llm.sh`) |
-| `HARNESS_LLM_EXTRA_BODY` | 로컬·`compat:` 서버에만 보내는 추가 샘플링 파라미터(JSON 객체). 예: MLX Q4 변환본의 분석 채널 반복 루프에 `{"repetition_penalty": 1.1, "repetition_context_size": 64}` (ADR-029) |
+| `HARNESS_LLM_EXTRA_BODY` | 로컬·`compat:` 서버에만 보내는 추가 샘플링 파라미터(JSON 객체, 예: `{"repetition_penalty": 1.1}`) (ADR-029) |
 | `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` | 호스팅 모델·임베딩 키 |
 | `HARNESS_EMBED_BASE_URL`, `HARNESS_EMBED_MODEL`, `HARNESS_HYBRID` | 임베딩 서버·모델, 하이브리드 검색 끄기(`0`) |
 | `HARNESS_USERS_FILE`, `HARNESS_AUTH` | 사용자 파일(`data/users.json`), 파일이 없어도 인증 강제(`1`) |
@@ -405,10 +405,9 @@ open http://127.0.0.1:8787/docs   # OpenAPI
 | `HARNESS_CORS_ORIGINS` | 화면이 다른 비서 서비스를 부를 때의 CORS(`*`) |
 | `HARNESS_PUBLIC_URL` | agent card 에 적을 외부 주소 |
 | `HARNESS_OTLP_ENDPOINT` | 트레이스 내보내기(Jaeger 등) |
-| `HARNESS_REDACT` | 기록 가리기. 트레이스·서비스 이벤트·평가 결과에 남는 도구 결과와 답에서 전화번호·이메일·주민번호·카드번호 꼴과 phone·연락처·token 같은 키의 값을 지운다(`1`, `0` 으로 끔). 채점은 가리기 전에 끝난다 (ADR-028) |
+| `HARNESS_REDACT` | 기록 가리기(`1`, `0` 으로 끔). 무엇을 가리는지는 "관측성: 트레이싱" 절 (ADR-028) |
 | `HARNESS_TRACE_RETENTION_DAYS` | 트레이스 보존 일수. 비우면 지우지 않는다 |
-| `HARNESS_SPICE_RUNS`, `HARNESS_SPICE_LIBRARY`, `HARNESS_SPICE_KB`, `HARNESS_SPICE_GRAPH`, `HARNESS_NGSPICE` | 회로 팩의 실행 폴더·저장 회로·지식 베이스·실험 그래프·ngspice 경로 |
-| `HARNESS_FACTORY_DB`, `HARNESS_FACTORY_RUNS` | 공정 팩의 DB 와 그래프 폴더 |
+| `HARNESS_SPICE_*`(`RUNS`·`LIBRARY`·`KB`·`GRAPH`), `HARNESS_NGSPICE`, `HARNESS_FACTORY_DB`, `HARNESS_FACTORY_RUNS` | 회로 팩의 실행 폴더·저장 회로·지식 베이스·실험 그래프·ngspice 경로, 공정 팩의 DB 와 그래프 폴더 |
 | `TZ` | 저장 시각의 시간대(Docker 에서 `Asia/Seoul`) |
 
 ## 인터넷 없이 쓰기 (에어갭)
