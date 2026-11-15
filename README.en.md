@@ -4,7 +4,7 @@ English · [한국어](README.md)
 
 > A work assistant built on a local LLM. It answers by calling tools, changes data only after a human approves, and its quality is measured repeatedly on the same set of tasks.
 
-All data is synthetic. Personal project, Oct 2026, MIT. The linked documents under `docs/` and `NOTES.md` are written in Korean.
+All data is synthetic. Personal project, Oct 2026, MIT. The linked documents under `docs/` and `NOTES.md` are written in Korean unless an `.en.md` version is linked.
 
 <img src="docs/img/ui-desk.jpg" alt="Work desk screen: assistant list on the left, the supervisor assistant's worksheet (question, answer, delegation evidence) in the middle, and the approval inbox on the right holding a ticket approval slip from the factory assistant" width="100%">
 
@@ -46,7 +46,7 @@ Where to start depends on who you are.
 **How it was built (design)**
 - [Layout](#layout): what each folder does
 - [Design decisions](#design-decisions): a summary of why it is built this way; details in 36 ADRs
-- [Roadmap](#roadmap) · [Documents](#documents) · [Adding a pack](docs/ADDING-A-PACK.md)
+- [Roadmap](#roadmap) · [Documents](#documents) · [Adding a pack](docs/ADDING-A-PACK.en.md)
 
 **What this project sets out to prove** (one answer for each requirement shared by 13 AI Agent Engineer job postings):
 
@@ -127,7 +127,7 @@ Each of the four packs has its reason.
 ## Overall architecture
 <img src="docs/img/architecture.svg" alt="agent-harness architecture: clients (screen, CLI, external agents over MCP/A2A) → FastAPI service → platform core → pack interface → 4 domain packs → external processes" width="100%">
 
-One question goes down and comes back up. The screen, the CLI and external agents (MCP) call the service, the platform core's loop asks the model and runs tools according to permissions, and the actual tool implementations live inside the pack. **The purple platform layer knows nothing inside the pack folders and sees only the grey interface.** So when the second and third packs were added, the only platform change was the point where the pack is chosen, and even the screen header, examples and tool labels are supplied by the pack. The fourth pack, the supervisor assistant, sits in the same pack row, but it calls the other assistant services over A2A, so to them it is also one of the "external agents" at the top right. How to build a pack: `docs/ADDING-A-PACK.md`.
+One question goes down and comes back up. The screen, the CLI and external agents (MCP) call the service, the platform core's loop asks the model and runs tools according to permissions, and the actual tool implementations live inside the pack. **The purple platform layer knows nothing inside the pack folders and sees only the grey interface.** So when the second and third packs were added, the only platform change was the point where the pack is chosen, and even the screen header, examples and tool labels are supplied by the pack. The fourth pack, the supervisor assistant, sits in the same pack row, but it calls the other assistant services over A2A, so to them it is also one of the "external agents" at the top right. How to build a pack: `docs/ADDING-A-PACK.en.md`.
 
 ## Layout
 | Directory | Role |
@@ -287,34 +287,9 @@ uv run harness eval --pack supervisor --n 3                                 # 8 
 
 The answer to "can the assistant be attached to the HR DB we already use?". **One pack folder is enough, on the condition that the data arrives as a SQLite file.** Attaching directly to a production DB is not recommended.
 
-**Recommended setup: snapshot + curated views + writes through the official process + local model only**
-- Reads: every night (or every few hours) a read-only account reads only **around 10 views** of the HR DB (employees, org, leave, attendance, payroll, reviews) into `data/hr.db`. Original tables are not copied whole; columns are chosen and hidden at the view layer (national ID numbers are never pulled at all). Read in one transaction for consistency, write to `hr.db.tmp` and rename for an atomic swap. The snapshot script writes the reference time into the DB's `_meta` table (`harness.refdate.write_reference_date`). The assistant's "today", "last month" and delay days, and the dates in eval tasks, all follow that value, and `HARNESS_REFERENCE_DATE` can override it (ADR-034).
-- Writes: leave approvals and record changes are not written to the snapshot. They go to the HR system's API or request table, and the link from approval slip to actual change is kept in the audit log. The three permission tiers and the approval broker are used as they are.
-- Permissions: for each of three role levels (HR staff, manager, self) a row scope (self + subordinates in the org chart, the temporary-view method of `scope.py`) and a column allow list (payroll for HR and self only, contact details masked). Write the sensitivity grade table first: written in the shape of the company pack's `sensitivity.py` (table → column → phone/email/full/drop) it is applied at the view layer so no SQL can get the raw value out, and if a table or column in the grade table is missing from the DB the connection fails (ADR-035). A table that is neither a scoped view nor on the shared list is an empty view for scoped users (deny by default, ADR-033): new tables are invisible until classified.
-- Model: the HR instance blocks external models with `HARNESS_ALLOWED_PROVIDERS=local`. Routing (`route:`) sends personal data outside, so it is not used.
-- Evaluation: it must run on a dated snapshot to be reproducible. CI uses a fake twin DB (`seed`).
+The recommended setup is **snapshot + curated views + writes through the official process + local model only**. A read-only account dumps only around 10 views into `data/hr.db` every night (sensitive columns are chosen and masked at the view layer; the reference time goes into the `_meta` table so the assistant's "today" follows it, ADR-034); writes such as leave approvals go to the HR system's official process rather than the snapshot, with the approval slip linked to the actual change in the audit log; each role gets a row scope and a column allow list enforced by the sensitivity grade table (ADR-035) and deny-by-default (ADR-033); and `HARNESS_ALLOWED_PROVIDERS=local` blocks external models. The reason is that the risk is asymmetric: a snapshot costs a few hours of staleness, while a direct connection to the live DB costs production outages and personal data incidents, and this platform's safeguards all rest on the premise that blocking happens at the data layer (approval is the broker, scope is the view, read-only is the connection). Only when attaching directly to a live replica (Postgres etc.) does the platform need a per-dialect DB adapter and a `truth_sql` connection for the eval runner.
 
-**What a pack folder covers / what needs platform changes**
-
-| Done with one pack folder | Added to the platform only when attaching directly to a live replica (Postgres etc.) |
-|---|---|
-| Tools, prompts, per-role scopes and masked columns, policy documents and planted instructions, eval tasks, screen labels and Data tab panels, twin seed, `db_path`, MCP name, supervisor aliases (the factory pack came in this way) | ① DB adapter: the read-only connection and SQL guard in `harness/tools/sql.py` rely on SQLite's authorizer and `mode=ro`, so a per-dialect read-only connection, statement timeout and guard are needed ② the eval runner's `truth_sql` opens `db_path` with `sqlite3` ③ tool results are kept verbatim in traces and eval results, so personal data redaction and retention (observability layer; worth doing first regardless of HR) |
-
-**Trade-offs**
-
-| Choice | Gain | Loss |
-|---|---|---|
-| Direct to live DB | Always current, minimal integration | The assistant's queries consume production resources and an incident hits production directly, no test environment, breaks immediately on schema changes |
-| Read-only replica | Isolated from production, near real-time | Replication lag, infrastructure cost, ① and ② above needed |
-| Nightly snapshot (SQLite) | Full isolation, reproducible evals, current code as-is | A day stale (weak for "who is on leave right now") |
-| Expose original tables | Any question is possible in SQL | Small models get joins and code values wrong (extended eval wf02: a four-condition SQL wrong 3/3), sensitive columns exposed |
-| Expose curated views only | Higher accuracy, column-level control | Questions outside the views cannot be answered, views cost maintenance |
-| Direct writes | Fast | Skips the HR system's validation, history and follow-up, hard to undo |
-| Local model only | Data never leaves | Lower accuracy on hard questions |
-
-Why this combination: the risk is asymmetric (a replica costs a few minutes of staleness; a direct connection costs production outages and personal data incidents). This platform's safeguards all rest on the premise that blocking happens at the data layer (approval is the broker, scope is the view, read-only is the connection), and attaching to a live DB with broad permissions makes the prompt the last line of defense. Small models do well on narrow views, and evals reproduce only on frozen data. If freshness falls short, shorten the snapshot interval or move to a replica; the pack code stays the same.
-
-Rough order: sensitivity grade table and view design (with HR staff) → snapshot script, scope and masking → policy documents and traps → twin DB and evals → record redaction and provider pinning. Legal and security review is separate.
+The read, write, permission and evaluation setup, the "what a pack folder covers / what needs platform changes" table, the trade-off table per choice and the rough order are in [`docs/ADDING-A-PACK.en.md`](docs/ADDING-A-PACK.en.md#attaching-an-existing-db).
 
 ## Run it in 10 minutes
 ```bash
@@ -625,4 +600,4 @@ Design: ADR-003 (evaluation system), ADR-011 (judge and human grading).
 - Week 3: ~~React UI~~ ~~README top rewrite~~ ~~2nd domain pack (`spice`)~~ ~~LLM judge vs human grading~~ ~~manual knowledge base~~ ~~experiment tracking graph~~ ~~3rd pack (`factory`)~~ ~~A2A and supervisor assistant~~ ~~LangGraph comparison experiment~~ ~~work desk screen, Data tab, queue board~~ ~~MCP over HTTP~~ ~~demo video (recording script)~~ done → ~~publish eval results~~ ~~publish demo video~~ ~~judge on all packs~~ ~~expand injection tasks~~ ~~CI smoke~~ Electron shell, ~~device library~~ ~~document graph~~ ~~model routing~~ ~~offline (air-gapped) mode~~ GPU deployment and quantization comparison
 
 ## Documents
-`NOTES.md` (experiment notes: measurements, failure modes, per-round evaluation records) · `docs/decisions/` (36 design decision records; most recent: ADR-032 supervisor parallel delegation; ADR-033 hardening before real data; ADR-034 reference date injection; ADR-035 column sensitivity grade table and view-layer masking; ADR-036 LangGraph as a second loop) · `docs/ADDING-A-PACK.md` (adding a pack) · `docs/demo-script.md` (demo script; the video is at [releases/demo-2026-10-30](https://github.com/sharonita610/agent-harness/releases/tag/demo-2026-10-30)) · `docs/VERIFY-day1-3.md` (verification procedure) · `scripts/capture_ui.py` (README screenshots, from real runs) · `scripts/smoke.py` (full check) · `scripts/bench_llm.py` (serving load test: TTFT, ITL and throughput per concurrency level). These documents are written in Korean.
+`NOTES.md` (experiment notes: measurements, failure modes, per-round evaluation records) · `docs/decisions/` (36 design decision records; most recent: ADR-032 supervisor parallel delegation; ADR-033 hardening before real data; ADR-034 reference date injection; ADR-035 column sensitivity grade table and view-layer masking; ADR-036 LangGraph as a second loop) · `docs/ADDING-A-PACK.en.md` (adding a pack, with the existing-DB guide; Korean original `docs/ADDING-A-PACK.md`) · `docs/demo-script.md` (demo script; the video is at [releases/demo-2026-10-30](https://github.com/sharonita610/agent-harness/releases/tag/demo-2026-10-30)) · `docs/VERIFY-day1-3.md` (verification procedure) · `scripts/capture_ui.py` (README screenshots, from real runs) · `scripts/smoke.py` (full check) · `scripts/bench_llm.py` (serving load test: TTFT, ITL and throughput per concurrency level). These documents are written in Korean.
