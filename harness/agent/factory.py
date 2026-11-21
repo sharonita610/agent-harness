@@ -32,7 +32,14 @@ def make_agent(provider: Any, registry: Any, system_prompt: str, *, loop: str | 
             raise RuntimeError(
                 "HARNESS_LOOP=langgraph 를 쓰려면 선택 의존성을 설치하세요: uv sync --all-groups --extra langgraph"
             ) from e
-        return LangGraphAgent(provider, registry, system_prompt, **kw)
-    from .loop import Agent
+        agent = LangGraphAgent(provider, registry, system_prompt, **kw)
+    else:
+        from .loop import Agent
 
-    return Agent(provider, registry, system_prompt, **kw)
+        agent = Agent(provider, registry, system_prompt, **kw)
+    if os.getenv("HARNESS_LANGSMITH", "").strip().lower() in ("1", "true", "yes", "on"):
+        # 선택 기능: 실행 과정을 LangSmith 에 실시간으로 올린다. 꺼져 있으면 import 도 하지 않는다.
+        from ..observability.langsmith_sink import attach
+
+        attach(agent, provider, {"loop": name, "model": getattr(provider, "model", None)})
+    return agent

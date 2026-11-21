@@ -174,6 +174,10 @@ def ask(
             + (" · OTLP 전송됨" if exported else "")
             + "[/dim]"
         )
+    if ls := getattr(agent, "langsmith", None):
+        console.print(f"[dim]LangSmith: {ls.url() or '프로젝트 ' + ls.project + ' 에서 확인'}[/dim]")
+        if ls.errors:
+            console.print(f"[yellow]LangSmith 전송 오류 {len(ls.errors)}건: {ls.errors[0]}[/yellow]")
     console.print(
         Panel(
             res.answer or "(빈 답변)",

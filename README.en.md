@@ -389,6 +389,7 @@ All optional; without them the defaults in parentheses apply.
 | `HARNESS_CORS_ORIGINS` | CORS for the screen calling other assistant services (`*`) |
 | `HARNESS_PUBLIC_URL` | External address written into the agent card |
 | `HARNESS_OTLP_ENDPOINT` | Trace export (Jaeger etc.) |
+| `HARNESS_LANGSMITH` | Set to `1` to stream each run to LangSmith live (needs `LANGSMITH_API_KEY`, optional extra `--extra langsmith`) |
 | `HARNESS_REDACT` | Record redaction (`1`; `0` turns it off). What is redacted is described under "Observability: tracing" (ADR-028) |
 | `HARNESS_TRACE_RETENTION_DAYS` | Trace retention in days. If empty, nothing is deleted |
 | `HARNESS_SPICE_*` (`RUNS`, `LIBRARY`, `KB`, `GRAPH`), `HARNESS_NGSPICE`, `HARNESS_FACTORY_DB`, `HARNESS_FACTORY_RUNS` | The circuit pack's run folder, saved circuits, knowledge base, experiment graph and ngspice path; the factory pack's DB and plot folder |

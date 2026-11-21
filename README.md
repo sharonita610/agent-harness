@@ -403,6 +403,7 @@ open http://127.0.0.1:8787/docs   # OpenAPI
 | `HARNESS_CORS_ORIGINS` | 화면이 다른 비서 서비스를 부를 때의 CORS(`*`) |
 | `HARNESS_PUBLIC_URL` | agent card 에 적을 외부 주소 |
 | `HARNESS_OTLP_ENDPOINT` | 트레이스 내보내기(Jaeger 등) |
+| `HARNESS_LANGSMITH` | `1` 이면 실행 과정을 LangSmith 에 실시간으로 올린다(`LANGSMITH_API_KEY` 필요, 선택 설치 `--extra langsmith`) |
 | `HARNESS_REDACT` | 기록 가리기(`1`, `0` 으로 끔). 무엇을 가리는지는 "관측성: 트레이싱" 절 (ADR-028) |
 | `HARNESS_TRACE_RETENTION_DAYS` | 트레이스 보존 일수. 비우면 지우지 않는다 |
 | `HARNESS_SPICE_*`(`RUNS`·`LIBRARY`·`KB`·`GRAPH`), `HARNESS_NGSPICE`, `HARNESS_FACTORY_DB`, `HARNESS_FACTORY_RUNS` | 회로 팩의 실행 폴더·저장 회로·지식 베이스·실험 그래프·ngspice 경로, 공정 팩의 DB 와 그래프 폴더 |

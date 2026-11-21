@@ -28,6 +28,10 @@ langgraph = [
   "langchain-core>=1.0",
   "langchain-openai>=1.0",
 ]
+# 실행 과정을 LangSmith 에 실시간으로 올린다(HARNESS_LANGSMITH=1). 꺼져 있으면 import 하지 않는다.
+langsmith = [
+  "langsmith>=0.3",
+]
 
 [project.scripts]
 harness = "harness.cli:app"
