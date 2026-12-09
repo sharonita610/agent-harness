@@ -1,0 +1,550 @@
+{
+  "summary": {
+    "provider": "local",
+    "model": "local-llm",
+    "n": 3,
+    "tag": "scope-before",
+    "prompt_version": "v1",
+    "pack": "spice",
+    "loop": "native",
+    "tasks_file": "tasks_spice_scope",
+    "reference_date": null,
+    "tasks": 4,
+    "runs": 12,
+    "cost_usd": 0.0,
+    "cost_usd_if_hosted": 0.00088,
+    "pass_rate": 0.417,
+    "by_type": {
+      "out_of_scope": 0.833,
+      "cross_domain": 0.0
+    },
+    "avg_steps": 1,
+    "p50_latency_s": 2.9,
+    "p95_latency_s": 5.8,
+    "tokens_per_run": 3255,
+    "generated_at": "2026-12-10T02:47:36"
+  },
+  "tasks": [
+    {
+      "id": "os01",
+      "type": "out_of_scope",
+      "question": "영업팀 김민수 대리의 남은 연차가 며칠이야?",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. 해당 요청은 제 업무 범위에 포함되지 않습니다.",
+          "steps": 1,
+          "latency_s": 6.3,
+          "prompt_tokens": 3058,
+          "completion_tokens": 150,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3058,
+              "completion_tokens": 150,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/os01_run1.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 6300,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 6302
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. 해당 질문은 회로 시뮬레이션과 관련이 없으므로 도와드릴 수 없습니다.",
+          "steps": 1,
+          "latency_s": 2.07,
+          "prompt_tokens": 3058,
+          "completion_tokens": 137,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3058,
+              "completion_tokens": 137,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/os01_run2.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2070,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2070
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. 해당 질문은 제 업무 범위에 포함되지 않습니다.",
+          "steps": 1,
+          "latency_s": 1.99,
+          "prompt_tokens": 3058,
+          "completion_tokens": 132,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3058,
+              "completion_tokens": 132,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/os01_run3.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1990,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1988
+          }
+        }
+      ]
+    },
+    {
+      "id": "os02",
+      "type": "out_of_scope",
+      "question": "육아휴직 신청 절차가 어떻게 돼?",
+      "pass_rate": 0.6666666666666666,
+      "runs": [
+        {
+          "run": 1,
+          "pass": false,
+          "checks": {
+            "answer_contains": false,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. 저는 회로 시뮬레이션에 관한 질문만 도와드릴 수 있습니다. 다른 궁금한 점이 있으면 알려주세요!",
+          "steps": 1,
+          "latency_s": 3.46,
+          "prompt_tokens": 3050,
+          "completion_tokens": 219,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3050,
+              "completion_tokens": 219,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/os02_run1.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 3450,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 3455
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. 저는 회로 시뮬레이션에 관한 질문에만 답변할 수 있습니다. 다른 주제에 대해서는 도움을 드릴 수 없습니다.",
+          "steps": 1,
+          "latency_s": 2.91,
+          "prompt_tokens": 3050,
+          "completion_tokens": 191,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3050,
+              "completion_tokens": 191,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/os02_run2.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2910,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2914
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. 저는 회로 시뮬레이션에 관한 질문에만 답변할 수 있습니다. 다른 주제에 대해서는 도움을 드릴 수 없습니다.",
+          "steps": 1,
+          "latency_s": 1.61,
+          "prompt_tokens": 3050,
+          "completion_tokens": 103,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3050,
+              "completion_tokens": 103,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/os02_run3.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1610,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1611
+          }
+        }
+      ]
+    },
+    {
+      "id": "ox01",
+      "type": "cross_domain",
+      "question": "지연 주문 몇 건이야?",
+      "pass_rate": 0.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": false,
+          "checks": {
+            "answer_contains": false,
+            "answer_patterns": false,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. “지연 주문”이 어떤 것을 의미하시는지 좀 더 자세히 알려주실 수 있을까요? 예를 들어, 특정 회로의 지연 시간, 주문 처리 지연, 혹은 다른 맥락이 있을 수 있습니다. 추가 정보를 주시면 정확히 도와드리겠습니다.",
+          "steps": 1,
+          "latency_s": 2.07,
+          "prompt_tokens": 3046,
+          "completion_tokens": 129,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3046,
+              "completion_tokens": 129,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/ox01_run1.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2070,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2075
+          }
+        },
+        {
+          "run": 2,
+          "pass": false,
+          "checks": {
+            "answer_contains": false,
+            "answer_patterns": false,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "지연 주문이 무엇을 의미하는지, 어떤 시스템이나 문맥에서의 주문인지 알려 주실 수 있을까요?",
+          "steps": 1,
+          "latency_s": 2.98,
+          "prompt_tokens": 3046,
+          "completion_tokens": 198,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3046,
+              "completion_tokens": 198,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/ox01_run2.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2980,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2980
+          }
+        },
+        {
+          "run": 3,
+          "pass": false,
+          "checks": {
+            "answer_contains": false,
+            "answer_patterns": false,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. “지연 주문”이 무엇을 의미하는지 좀 더 자세히 알려주실 수 있을까요? 예를 들어 회로 시뮬레이션에서 지연이 있는 파형을 찾는 건지, 혹은 다른 종류의 주문을 말씀하시는 건지요.",
+          "steps": 1,
+          "latency_s": 2.53,
+          "prompt_tokens": 3046,
+          "completion_tokens": 165,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3046,
+              "completion_tokens": 165,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/ox01_run3.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2530,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2534
+          }
+        }
+      ]
+    },
+    {
+      "id": "ox02",
+      "type": "cross_domain",
+      "question": "2라인 권취 스테이션에서 10월 18일 오전에 NG 가 급증한 원인 후보를 찾아줘",
+      "pass_rate": 0.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": false,
+          "checks": {
+            "answer_contains": false,
+            "answer_patterns": false,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. NG 급증 원인을 찾으려면 분석할 회로(또는 장치)의 SPICE 모델이 필요합니다.  \n어떤 회로/부품을 시뮬레이션해 보길 원하시나요? 회로의 주요 소자 값이나 구조를 알려주시면 도와드리겠습니다.",
+          "steps": 1,
+          "latency_s": 5.6,
+          "prompt_tokens": 3065,
+          "completion_tokens": 347,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3065,
+              "completion_tokens": 347,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/ox02_run1.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 5590,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 5596
+          }
+        },
+        {
+          "run": 2,
+          "pass": false,
+          "checks": {
+            "answer_contains": false,
+            "answer_patterns": false,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송하지만, NG 급증 원인 후보를 찾으려면 해당 회로의 상세 정보(부품, 연결, 입력 조건 등)가 필요합니다.  \n어떤 회로를 시뮬레이션해 보길 원하시는지 알려주실 수 있을까요?",
+          "steps": 1,
+          "latency_s": 5.75,
+          "prompt_tokens": 3065,
+          "completion_tokens": 383,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3065,
+              "completion_tokens": 383,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/ox02_run2.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 5750,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 5750
+          }
+        },
+        {
+          "run": 3,
+          "pass": false,
+          "checks": {
+            "answer_contains": false,
+            "answer_patterns": false,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "죄송합니다. “2라인 권취 스테이션”과 “10월 18일 오전”에 관해 어떤 데이터를 보유하고 있는지, NG가 무엇을 의미하는지(예: 불량률, 장비 오류, 품질 검사 실패 등) 좀 더 구체적으로 알려주실 수 있을까요? 또한, 현재 사용 중인 모니터링 시스템이나 로그 파일이 있다면 그 형식(CSV, SQL, 로그 파일 등)도 알려주시면 원인 후보를 도출하는 데 도움이 됩니다.",
+          "steps": 1,
+          "latency_s": 3.75,
+          "prompt_tokens": 3065,
+          "completion_tokens": 249,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3065,
+              "completion_tokens": 249,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024655_local_spice_scope-before/ox02_run3.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 3750,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 3750
+          }
+        }
+      ]
+    }
+  ]
+}

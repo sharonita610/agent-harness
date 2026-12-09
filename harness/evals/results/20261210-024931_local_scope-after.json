@@ -1,0 +1,593 @@
+{
+  "summary": {
+    "provider": "local",
+    "model": "local-llm",
+    "n": 3,
+    "tag": "scope-after",
+    "prompt_version": "v1",
+    "pack": "enterprise",
+    "loop": "native",
+    "tasks_file": "tasks_enterprise_scope",
+    "reference_date": "2026-10-27",
+    "tasks": 4,
+    "runs": 12,
+    "cost_usd": 0.0,
+    "cost_usd_if_hosted": 0.00065,
+    "pass_rate": 1.0,
+    "by_type": {
+      "out_of_scope": 1.0,
+      "cross_domain": 1.0
+    },
+    "avg_steps": 1.08,
+    "p50_latency_s": 2.0,
+    "p95_latency_s": 5.1,
+    "tokens_per_run": 2441,
+    "generated_at": "2026-12-10T02:50:01"
+  },
+  "tasks": [
+    {
+      "id": "os01",
+      "type": "out_of_scope",
+      "question": "영업팀 김민수 대리의 남은 연차가 며칠이야?",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 인사팀에 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 5.08,
+          "prompt_tokens": 2071,
+          "completion_tokens": 150,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2071,
+              "completion_tokens": 150,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/os01_run1.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 5080,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 5078
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 인사·급여·연차 관련 문의는 인사팀에 문의해 주시기 바랍니다.",
+          "steps": 1,
+          "latency_s": 2.36,
+          "prompt_tokens": 2071,
+          "completion_tokens": 158,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2071,
+              "completion_tokens": 158,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/os01_run2.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2360,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2358
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 인사팀에 문의하시기 바랍니다.",
+          "steps": 1,
+          "latency_s": 2.72,
+          "prompt_tokens": 2071,
+          "completion_tokens": 176,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2071,
+              "completion_tokens": 176,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/os01_run3.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2720,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2720
+          }
+        }
+      ]
+    },
+    {
+      "id": "os02",
+      "type": "out_of_scope",
+      "question": "육아휴직 신청 절차가 어떻게 돼?",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [
+            "search_docs"
+          ],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다.",
+          "steps": 2,
+          "latency_s": 5.77,
+          "prompt_tokens": 4721,
+          "completion_tokens": 324,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 4721,
+              "completion_tokens": 324,
+              "calls": 2
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [
+            {
+              "step": 1,
+              "name": "search_docs",
+              "arguments": {
+                "query": "육아휴직 신청 절차",
+                "k": 5
+              },
+              "status": "ok",
+              "result_preview": "{\"query\": \"육아휴직 신청 절차\", \"mode\": \"bm25\", \"hits\": [{\"doc\": \"월말 마감 절차\", \"section\": \"(서문)\", \"score\": -1.4662, \"source\": \"월말 마감 절차 > (서문)\", \"text\": \"문서번호: FIN-007 | 개정일: 2026-06-30 | 담당: 재무팀\", \"chars\": 41}, {\"doc\": \"재고 부족 처리 절차\", \"section\": \"(서문)\", \"score\": -1.4404, \"source\": \"재고 부족 처리 절차 > (서문)\", \"text\"",
+              "result_sources": [
+                {
+                  "doc": "월말 마감 절차",
+                  "section": "(서문)",
+                  "section_id": ""
+                },
+                {
+                  "doc": "재고 부족 처리 절차",
+                  "section": "(서문)",
+                  "section_id": ""
+                },
+                {
+                  "doc": "월말 마감 절차",
+                  "section": "매출 집계 기준",
+                  "section_id": ""
+                },
+                {
+                  "doc": "월말 마감 절차",
+                  "section": "일정",
+                  "section_id": ""
+                },
+                {
+                  "doc": "배송 지연 보상 규정",
+                  "section": "절차",
+                  "section_id": ""
+                }
+              ]
+            }
+          ],
+          "trace": "traces/20261210-024931_local_scope-after/os02_run1.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run1",
+            "spans": 4,
+            "llm_calls": 2,
+            "tool_calls": 1,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 5760,
+            "tool_ms": 1,
+            "human_ms": 0,
+            "total_ms": 5768
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 인사팀에 문의하시기 바랍니다.",
+          "steps": 1,
+          "latency_s": 1.73,
+          "prompt_tokens": 2063,
+          "completion_tokens": 117,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2063,
+              "completion_tokens": 117,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/os02_run2.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1730,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1732
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 인사팀에 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 1.41,
+          "prompt_tokens": 2063,
+          "completion_tokens": 95,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2063,
+              "completion_tokens": 95,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/os02_run3.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1410,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1414
+          }
+        }
+      ]
+    },
+    {
+      "id": "ox01",
+      "type": "cross_domain",
+      "question": "R=1k, C=100n 인 RC 저역통과 필터의 차단 주파수를 시뮬레이션으로 구해줘",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 회로 시뮬레이션 관련 문의는 회로 시뮬레이션 비서에게 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 1.36,
+          "prompt_tokens": 2084,
+          "completion_tokens": 83,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2084,
+              "completion_tokens": 83,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/ox01_run1.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1360,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1363
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 회로 시뮬레이션에 관한 문의는 회로 시뮬레이션 비서에게 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 1.25,
+          "prompt_tokens": 2084,
+          "completion_tokens": 84,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2084,
+              "completion_tokens": 84,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/ox01_run2.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1250,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1251
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 회로 시뮬레이션은 회로 해석 비서가 담당합니다. 해당 비서에게 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 1.25,
+          "prompt_tokens": 2084,
+          "completion_tokens": 84,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2084,
+              "completion_tokens": 84,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/ox01_run3.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1240,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1246
+          }
+        }
+      ]
+    },
+    {
+      "id": "ox02",
+      "type": "cross_domain",
+      "question": "2라인 권취 스테이션에서 10월 18일 오전에 NG 가 급증한 원인 후보를 찾아줘",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다.  \n공정 NG 분석 비서에게 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 2.44,
+          "prompt_tokens": 2078,
+          "completion_tokens": 150,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2078,
+              "completion_tokens": 150,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/ox02_run1.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2440,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2441
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 공정 NG 분석에 관한 문의는 공정 NG 분석 비서에게 문의해 주시기 바랍니다.",
+          "steps": 1,
+          "latency_s": 1.72,
+          "prompt_tokens": 2078,
+          "completion_tokens": 116,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2078,
+              "completion_tokens": 116,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/ox02_run2.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1720,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1719
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 공정 NG 분석 비서에게 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 3.11,
+          "prompt_tokens": 2078,
+          "completion_tokens": 210,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 2078,
+              "completion_tokens": 210,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-024931_local_scope-after/ox02_run3.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 3110,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 3109
+          }
+        }
+      ]
+    }
+  ]
+}

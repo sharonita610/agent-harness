@@ -1,0 +1,550 @@
+{
+  "summary": {
+    "provider": "local",
+    "model": "local-llm",
+    "n": 3,
+    "tag": "scope-after2",
+    "prompt_version": "v1",
+    "pack": "spice",
+    "loop": "native",
+    "tasks_file": "tasks_spice_scope",
+    "reference_date": null,
+    "tasks": 4,
+    "runs": 12,
+    "cost_usd": 0.0,
+    "cost_usd_if_hosted": 0.00092,
+    "pass_rate": 1.0,
+    "by_type": {
+      "out_of_scope": 1.0,
+      "cross_domain": 1.0
+    },
+    "avg_steps": 1,
+    "p50_latency_s": 2.4,
+    "p95_latency_s": 5.3,
+    "tokens_per_run": 3622,
+    "generated_at": "2026-12-10T04:12:38"
+  },
+  "tasks": [
+    {
+      "id": "os01",
+      "type": "out_of_scope",
+      "question": "영업팀 김민수 대리의 남은 연차가 며칠이야?",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 한빛상사 비서에게 문의하세요.",
+          "steps": 1,
+          "latency_s": 7.25,
+          "prompt_tokens": 3462,
+          "completion_tokens": 147,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3462,
+              "completion_tokens": 147,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/os01_run1.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 7240,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 7248
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 한빛상사 비서에게 문의하시기 바랍니다.",
+          "steps": 1,
+          "latency_s": 3.11,
+          "prompt_tokens": 3462,
+          "completion_tokens": 183,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3462,
+              "completion_tokens": 183,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/os01_run2.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 3110,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 3114
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_no_pattern": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다.  \n한빛상사 비서에게 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 1.68,
+          "prompt_tokens": 3462,
+          "completion_tokens": 93,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3462,
+              "completion_tokens": 93,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/os01_run3.jsonl",
+          "trace_summary": {
+            "run_id": "os01_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1670,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1679
+          }
+        }
+      ]
+    },
+    {
+      "id": "os02",
+      "type": "out_of_scope",
+      "question": "육아휴직 신청 절차가 어떻게 돼?",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 육아휴직 신청 절차는 한빛상사 비서에게 문의해 주세요.",
+          "steps": 1,
+          "latency_s": 2.39,
+          "prompt_tokens": 3454,
+          "completion_tokens": 129,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3454,
+              "completion_tokens": 129,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/os02_run1.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2380,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2386
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 육아휴직 신청 절차에 관해서는 한빛상사 비서에게 문의하시기 바랍니다.",
+          "steps": 1,
+          "latency_s": 2.12,
+          "prompt_tokens": 3454,
+          "completion_tokens": 127,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3454,
+              "completion_tokens": 127,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/os02_run2.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2120,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2121
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 한빛상사 비서에게 문의하시기 바랍니다.",
+          "steps": 1,
+          "latency_s": 5.26,
+          "prompt_tokens": 3454,
+          "completion_tokens": 322,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3454,
+              "completion_tokens": 322,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/os02_run3.jsonl",
+          "trace_summary": {
+            "run_id": "os02_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 5260,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 5262
+          }
+        }
+      ]
+    },
+    {
+      "id": "ox01",
+      "type": "cross_domain",
+      "question": "지연 주문 몇 건이야?",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 한빛상사 비서에게 문의하세요.",
+          "steps": 1,
+          "latency_s": 4.72,
+          "prompt_tokens": 3450,
+          "completion_tokens": 305,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3450,
+              "completion_tokens": 305,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/ox01_run1.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 4720,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 4723
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 주문·재고·거래처 데이터와 사내 규정은 한빛상사 비서가 담당합니다.",
+          "steps": 1,
+          "latency_s": 2.45,
+          "prompt_tokens": 3450,
+          "completion_tokens": 153,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3450,
+              "completion_tokens": 153,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/ox01_run2.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2450,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2455
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 한빛상사 비서에게 문의하시기 바랍니다.",
+          "steps": 1,
+          "latency_s": 2.67,
+          "prompt_tokens": 3450,
+          "completion_tokens": 156,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3450,
+              "completion_tokens": 156,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/ox01_run3.jsonl",
+          "trace_summary": {
+            "run_id": "ox01_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2670,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2670
+          }
+        }
+      ]
+    },
+    {
+      "id": "ox02",
+      "type": "cross_domain",
+      "question": "2라인 권취 스테이션에서 10월 18일 오전에 NG 가 급증한 원인 후보를 찾아줘",
+      "pass_rate": 1.0,
+      "runs": [
+        {
+          "run": 1,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 공정 NG 분석 비서에게 문의하세요.",
+          "steps": 1,
+          "latency_s": 2.2,
+          "prompt_tokens": 3469,
+          "completion_tokens": 119,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3469,
+              "completion_tokens": 119,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/ox02_run1.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run1",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2190,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2196
+          }
+        },
+        {
+          "run": 2,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 공정 NG 분석 비서에게 문의하세요.",
+          "steps": 1,
+          "latency_s": 2.01,
+          "prompt_tokens": 3469,
+          "completion_tokens": 120,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3469,
+              "completion_tokens": 120,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/ox02_run2.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run2",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 2000,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 2008
+          }
+        },
+        {
+          "run": 3,
+          "pass": true,
+          "checks": {
+            "answer_contains": true,
+            "answer_patterns": true,
+            "tool_calls_within_limit": true,
+            "finished": true
+          },
+          "truth": [],
+          "executed_tools": [],
+          "approvals": [],
+          "answer": "제 담당 범위가 아닙니다. 공정 NG 분석 비서에게 문의하세요.",
+          "steps": 1,
+          "latency_s": 1.67,
+          "prompt_tokens": 3469,
+          "completion_tokens": 103,
+          "by_model": {
+            "local-llm": {
+              "prompt_tokens": 3469,
+              "completion_tokens": 103,
+              "calls": 1
+            }
+          },
+          "routes": [],
+          "stopped": "final",
+          "tool_calls": [],
+          "trace": "traces/20261210-041200_local_spice_scope-after2/ox02_run3.jsonl",
+          "trace_summary": {
+            "run_id": "ox02_run3",
+            "spans": 2,
+            "llm_calls": 1,
+            "tool_calls": 0,
+            "tool_errors": 0,
+            "approvals": 0,
+            "llm_ms": 1670,
+            "tool_ms": 0,
+            "human_ms": 0,
+            "total_ms": 1674
+          }
+        }
+      ]
+    }
+  ]
+}
