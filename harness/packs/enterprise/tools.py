@@ -16,6 +16,7 @@ from ...refdate import previous_month, resolve_reference_date
 from ...retrieval import DocIndex, OpenAIEmbedder, embedder_available
 from ...retrieval.docgraph import DocGraph
 from ...tools.registry import Tier, Tool
+from ..scope_rule import scope_rule
 from .scope import Scope, apply_scope
 from .seed import DEFAULT_DB, REFERENCE_DATE
 from .sensitivity import SENSITIVITY
@@ -530,7 +531,8 @@ def system_prompts_for(ref: date) -> dict[str, str]:
 - 지연 일수 = planned_date 다음 날부터 shipped_date(없으면 오늘)까지 = julianday(shipped_date 또는 오늘) - julianday(planned_date)
 """
 
-    return {"v1": v1, "v2": v2}
+    rule = scope_rule("enterprise")  # 범위 밖 질문 원칙은 모든 버전에 붙는다(ADR-037)
+    return {"v1": v1 + rule, "v2": v2 + rule}
 
 
 REFERENCE_DATE_RESOLVED, REFERENCE_DATE_SOURCE = resolve_reference_date(REFERENCE_DATE, DEFAULT_DB)

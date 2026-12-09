@@ -22,6 +22,7 @@ from ...retrieval import DocIndex, OpenAIEmbedder, embedder_available
 from ...tools.registry import Tier, Tool
 from ...tools.sql import build_views, connect_readonly, guard_select, rows, sensitivity_labels, table_columns
 from ...viz import Figure, Marker, Series, render_svg
+from ..scope_rule import scope_rule
 from .seed import DEFAULT_DB, DEFECTS, PROCESSES, REFERENCE_DATE
 
 PACK_DIR = Path(__file__).parent
@@ -1063,6 +1064,7 @@ def system_prompts_for(ref: date, period: tuple[str, str] | None = None) -> dict
 - inspections(시간별 검사 수량·NG 수 → NG 율 분모) · ng_events(NG 이미지 1건=1행: ts, line_id, station_id, lot_id, image_path, suggested_label, suggested_confidence, label_status, confirmed_label)
 - param_logs(설비별 시간별 temp_c / tension_n / speed_mpm / pressure_kpa) · maintenance · lots(material_batch) · actions(조치 티켓, applied_at) · alert_rules
 """
+    v1 += scope_rule("factory")  # 범위 밖 질문 원칙(ADR-037)
     return {"v1": v1, "v2": v1}
 
 

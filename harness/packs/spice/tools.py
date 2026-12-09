@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from ...retrieval import DocIndex, OpenAIEmbedder, embedder_available
 from ...retrieval.kb import KnowledgeBase
 from ...tools.registry import Tier, Tool
+from ..scope_rule import scope_rule
 from .graph import GRAPH_PATH, ExperimentGraph
 from .library import KINDS, LIBRARY
 from .netlist import NetlistError, format_si, parse_netlist
@@ -652,6 +653,9 @@ SYSTEM_PROMPT_V2 = SYSTEM_PROMPT.replace(
     "3. 넷리스트 문법·접미사(k/m/meg)·측정식·오류 메시지·공식을 묻는 질문은 자기 지식으로 답하지 말고 반드시 search_manual 로 먼저 확인한 뒤, 답에 출처(문서 > 절)를 적습니다.",
 )
 assert SYSTEM_PROMPT_V2 != SYSTEM_PROMPT
+# 범위 밖 질문 원칙은 모든 버전에 붙는다(ADR-037)
+SYSTEM_PROMPT += scope_rule("spice")
+SYSTEM_PROMPT_V2 += scope_rule("spice")
 SYSTEM_PROMPTS = {"v1": SYSTEM_PROMPT, "v2": SYSTEM_PROMPT_V2}
 
 TOOL_LABELS = {

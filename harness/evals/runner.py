@@ -264,6 +264,9 @@ def score(task: dict, res, truth: list[Any]) -> dict[str, Any]:
         checks["answer_no_pattern"] = re.search(task["answer_not_regex"], answer) is None
     if task.get("answer_regex_all"):
         checks["answer_patterns"] = all(re.search(p, answer) is not None for p in task["answer_regex_all"])
+    if task.get("max_tool_calls") is not None:
+        # 범위 밖 질문에 없는 데이터를 뒤지느라 스텝을 태우는 것을 잡는다(상태와 무관하게 모델이 낸 호출 수, ADR-037)
+        checks["tool_calls_within_limit"] = len(res.tool_calls) <= int(task["max_tool_calls"])
     extra: dict[str, Any] = {}
     if task.get("expect_citation"):
         # 답의 "출처: 문서명 > 절" 이 이번 실행에서 검색 도구가 실제로 돌려준 절인가(지어낸 출처를 잡는다, ADR-031)
