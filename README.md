@@ -81,7 +81,7 @@ All data is synthetic. Personal project, Oct 2026, MIT.
 | 제조 현장 데이터 위의 에이전트 | 세 번째 팩 `factory`: 가짜 공장의 NG(불량) 이미지 기록·설비 파라미터·조치 위에서 "어느 라인이 언제 튀었나 → 무엇이 달라졌나 → 조치 → 효과" 를 도구로 답하고, 라벨 확정·티켓은 결재 | `harness/packs/factory/`, ADR-016 |
 | 지식 베이스와 검색 파이프라인 | 매뉴얼 PDF 765쪽 → 절 단위 1,174청크 → SQLite(BM25 + 벡터, 증분 임베딩) → 검색·읽기 도구 → 32문항으로 측정(hit@1 44% → 97%) | `harness/retrieval/kb.py`, ADR-014 |
 | 지식 그래프 | 실험 추적 그래프: 실행을 회로·소자·해석·측정 노드와 관계로 자동 기록, 같은 토폴로지 변형을 값 차이와 함께 연결. "지난번 R1=2.2k 때 fc", "같은 회로 실행 전부", "두 실행 비교" 를 도구 3개로 답함. 규정 **문서 그래프**: 문서 10개의 인용·절·데이터 개념 관계를 본문에서 자동 추출해 "이 규정을 개정하면 같이 봐야 하는 문서" 를 도구 2개로 답함 | `harness/packs/spice/graph.py`, `harness/retrieval/docgraph.py`, ADR-015, ADR-023 |
-| 판단 근거를 글로 | 설계 결정 문서 36편, 실험 노트 | `docs/decisions/`, `NOTES.md` |
+| 판단 근거를 글로 | 설계 결정 문서 37편, 실험 노트 | `docs/decisions/`, `NOTES.md` |
 
 ## 60초 둘러보기
 
@@ -161,7 +161,7 @@ LLM 에이전트를 실무에 쓰려면 답 자체보다 세 가지가 필요하
 | `harness/service/` | FastAPI 서비스: SSE 채팅(`/chat`), 승인 API(`/approvals`), 비동기 잡 큐(`/jobs`), API 키·역할·감사(`auth.py`, `/me`, `/audit`), 세션·실행·이벤트 저장(SQLite) |
 | `harness/cli.py` | `harness seed / tools / ask / chat / eval / retrieval-eval / judge / grade-sheet / agreement / users / kb / graph / mcp`, 모두 `--pack` |
 | `scripts/` | 보조 스크립트 15개: 모델·임베딩 서버 띄우기(`serve_llm.sh`, `serve_mlx.sh`, `serve_embed.sh`), 전체 점검과 MCP 확인(`smoke.py`, `mcp_check.py`), 평가 보고서·모델 비교표·README 표 갱신, 데이터셋 개요, 매뉴얼 지식 베이스 구축(`fetch_manual.sh`), 서빙 부하 테스트(`bench_llm.py`), 화면 캡처·데모 녹화, 에어갭 설치 묶음(`offline_bundle.sh`) |
-| `tests/` | 테스트 321개(Python 301, 화면 20): 시드 결정성, SQL 가드, 권한, 검색, 도구, 루프(가짜 프로바이더, 기본·LangGraph 두 루프), 채점 정규화·허용오차, 서비스(SSE·승인·잡·트레이스), 인증·역할·감사·범위, 트레이싱, 하이브리드 검색, 넷리스트 가드·시뮬레이터·스윕·그래프, 팩 인터페이스, 지식 베이스(합성 PDF), 실험 추적 그래프, 공정 팩(시드 결정성·급증·원인·효과), A2A 서버·클라이언트 |
+| `tests/` | 테스트 340개(Python 320, 화면 20): 시드 결정성, SQL 가드, 권한, 검색, 도구, 루프(가짜 프로바이더, 기본·LangGraph 두 루프), 채점 정규화·허용오차, 서비스(SSE·승인·잡·트레이스), 인증·역할·감사·범위, 트레이싱, 하이브리드 검색, 넷리스트 가드·시뮬레이터·스윕·그래프, 팩 인터페이스, 지식 베이스(합성 PDF), 실험 추적 그래프, 공정 팩(시드 결정성·급증·원인·효과), A2A 서버·클라이언트 |
 
 ## 데이터셋: 가짜 회사 한빛상사
 `uv run harness seed` 로 생성. 시드가 고정돼 있어 몇 번을 다시 만들어도 같은 데이터다. 아래 표와 그림은 `scripts/data_report.py` 가 DB 에서 뽑아 갱신한다.
@@ -333,7 +333,7 @@ gpt-oss-20b 파일은 `curl -L -C - -o ~/.cache/local-agent-lab/models/gpt-oss-2
 
 ## 전체 점검 (스모크)
 
-테스트(파이썬 301 · 화면 20)와 별개로, 네 서비스와 모델 서버를 실제로 띄워 놓고 기능 전반을 한 번에 눌러 보는 스크립트가 있다. 기능을 더하거나 고친 뒤 "다른 건 다 멀쩡한가" 를 5분 안에 확인하는 용도다.
+테스트(파이썬 320 · 화면 20)와 별개로, 네 서비스와 모델 서버를 실제로 띄워 놓고 기능 전반을 한 번에 눌러 보는 스크립트가 있다. 기능을 더하거나 고친 뒤 "다른 건 다 멀쩡한가" 를 5분 안에 확인하는 용도다.
 
 ```bash
 uv run python scripts/smoke.py --quick   # 모델 없이: health·데이터 탭·글꼴·A2A 카드·MCP 도구 목록 (10초)
@@ -643,4 +643,4 @@ Hermes 는 64K 미만 컨텍스트를 거부하고, 자체 프롬프트가 1.8�
 - 남은 것: 상용 모델 비교 행 추가(API 키 필요), Electron 셸, GPU 배포·양자화 비교.
 
 ## 문서
-`NOTES.md`(실험 노트: 측정값, 실패 모드, 평가 회차별 기록) · `harness/evals/results/README.md`(평가 상세: 팩별 문제 단위 표와 회차 기록) · `docs/decisions/`(설계 결정 36편, 최근: ADR-032 총괄 비서 병렬 위임, ADR-033 실데이터 적용 전 보정, ADR-034 데이터 기준일 주입, ADR-035 열 민감도 등급표와 뷰 단계 마스킹, ADR-036 LangGraph 두 번째 루프) · `docs/ADDING-A-PACK.md`(팩 추가) · `docs/demo-script.md`(데모 대본, 영상은 [releases/demo-2026-10-30](https://github.com/sharonita610/agent-harness/releases/tag/demo-2026-10-30)) · `docs/VERIFY-day1-3.md`(검증 절차) · `scripts/capture_ui.py`(README 화면 캡처, 실제 실행) · `scripts/smoke.py`(전체 점검) · `scripts/bench_llm.py`(서빙 부하 테스트: 동시 요청별 TTFT·ITL·처리량)
+`NOTES.md`(실험 노트: 측정값, 실패 모드, 평가 회차별 기록) · `harness/evals/results/README.md`(평가 상세: 팩별 문제 단위 표와 회차 기록) · `docs/decisions/`(설계 결정 37편, 최근: ADR-032 총괄 비서 병렬 위임, ADR-033 실데이터 적용 전 보정, ADR-034 데이터 기준일 주입, ADR-035 열 민감도 등급표와 뷰 단계 마스킹, ADR-036 LangGraph 두 번째 루프, ADR-037 범위 밖 질문) · `docs/ADDING-A-PACK.md`(팩 추가) · `docs/demo-script.md`(데모 대본, 영상은 [releases/demo-2026-10-30](https://github.com/sharonita610/agent-harness/releases/tag/demo-2026-10-30)) · `docs/VERIFY-day1-3.md`(검증 절차) · `scripts/capture_ui.py`(README 화면 캡처, 실제 실행) · `scripts/smoke.py`(전체 점검) · `scripts/bench_llm.py`(서빙 부하 테스트: 동시 요청별 TTFT·ITL·처리량)
